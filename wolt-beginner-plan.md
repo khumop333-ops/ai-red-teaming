@@ -2,7 +2,7 @@
 
 **Program:** HackerOne `wolt` (managed by HackerOne, retesting enabled)
 **Sources:** Program rules (https://hackerone.com/wolt) and Scope and Rewards (https://hackerone.com/wolt/policy_scopes?type=team), both checked 2026-12-28.
-**Status:** Plan only. Nothing has been tested. All testing is manual, from your own accounts.
+**Status:** Account setup in progress (2026-12-28). HackerOne identity verification approved and alias active; Wolt Account A verification email received but verification not completed; Account B alias method confirmed. No vulnerability testing yet.
 
 ---
 
@@ -16,14 +16,14 @@
 
 **Payouts (Tier 2):** Low $100 · Medium $500 · High $1,000 · Critical $2,500. Some findings may move to Tier 1.
 
-**Excluded assets:** the Tier 1 and Excluded Assets sections are listed on the scope page, but the content didn't load. Check them yourself before testing.
+**Excluded assets:** the Tier 1 and Excluded Assets sections were empty when checked on 2026-12-28.
 
 ---
 
 ## 2. Rules you must follow
 
 - **Use only your own accounts and data.** Self-register a customer account at wolt.com.
-- **Use your HackerOne alias** for sign-up: `h1username@wearehackerone.com`.
+- **Use your HackerOne alias** for sign-up: `33m00n@wearehackerone.com`. For a second test account, HackerOne allows plus addressing: `33m00n+woltb@wearehackerone.com` (no second HackerOne account needed).
 - **Add this header to every request:** `X-HackerOne-Research: <your H1 username>`. Reports without it can lose the bounty.
 - **Test user data only on the provided consumer test account:** `user_id` `670fa3e9ead6e49d65cc3614`.
 - **Test venue data only on the provided venue test account:** `venue_id` `670e7897e3c56dcc5b5a0989`, or the test venue page.
@@ -101,3 +101,21 @@ SUGGESTED FIX: <Check ownership on the server for every read and write.>
 - Explain any HTTP response or term you don't understand.
 
 I can't test Wolt myself, and I can't submit reports to HackerOne.
+
+---
+
+## 8. Progress log (2026-12-28)
+
+**HackerOne account.** ID verification approved at 16:27:29 UTC. Alias claimed and active: `33m00n@wearehackerone.com` (forwards to `khumop333@gmail.com`).
+
+**Wolt Account A.** Wolt sent "Welcome to Wolt" to the alias at 16:29:16 UTC (forwarded by HackerOne). The link was a magic-login/verification link. Opening it from a different browser than the one used to register returned Wolt's "One more thing..." page (Wolt binds the flow to the originating browser). **Account A is now verified** (confirmed by the user, 2026-12-28; Wolt sends no separate "verified" email).
+
+**Wolt Account B — next.** Use the plus-addressed alias `33m00n+woltb@wearehackerone.com` (HackerOne allows multiple aliases per account; no second HackerOne account needed). Sign up at wolt.com with that address, in the same clean browser (no VPN, no ad blocker), and open the welcome email in that same browser.
+
+**Account B blocker to plan for:** Wolt ties an account to a phone number, so Account B needs a **different** real mobile number from Account A's, and it must be from a country where Wolt operates (South Africa is not a Wolt market). A number already linked to another Wolt account is refused.
+
+**Do not test the alias by emailing it.** HackerOne only delivers alias mail from addresses that are *not* associated with the HackerOne account, so sending a test from `khumop333@gmail.com` to `33m00n+woltb@wearehackerone.com` will look like a failure by design. The real test is Wolt's own welcome email arriving.
+
+**Wolt program rules re-confirmed.** Use the hacker alias; add `X-HackerOne-Research: 33m00n` to requests; test only the provided consumer test account `670fa3e9ead6e49d65cc3614` and venue test account `670e7897e3c56dcc5b5a0989`; mass account creation is out of scope (two accounts is fine).
+
+**Sources:** HackerOne email alias docs (https://docs.hackerone.com/en/articles/8404308-hacker-email-alias); Wolt program rules and scope (https://hackerone.com/wolt).
